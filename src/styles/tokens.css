@@ -1,0 +1,20 @@
+:root {
+  --bg: #090a0b;
+  --surface: #111317;
+  --surface-2: #16191e;
+  --text: #f1f2f3;
+  --muted: #858b95;
+  --faint: #8a909a;
+  --grid: rgba(255, 255, 255, 0.12);
+  --line: rgba(241, 242, 243, 0.14);
+  --accent: #aeb8c7;
+  --accent-dim: rgba(174, 184, 199, 0.18);
+  --font-display: "Geist Variable", "Geist", "Inter Variable", Inter, system-ui, sans-serif;
+  --font-body: "Manrope Variable", Manrope, "Inter Variable", Inter, system-ui, sans-serif;
+  --font-ui: "Inter Variable", Inter, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+  --pad: clamp(20px, 5.2vw, 88px);
+  --header: 76px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --max: 1440px;
+}

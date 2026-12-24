@@ -1,0 +1,10 @@
+# Existing Pages project + existing D1. Does not create Worker, KV, or a new database.
+name = "project-studio-design"
+compatibility_date = "2026-12-24"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "project-studio-design"
+database_id = "ccac9f63-f5cf-4055-98d4-652fc6568e07"
+migrations_dir = "migrations"
