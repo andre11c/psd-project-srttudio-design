@@ -10,12 +10,12 @@ export interface NavItem {
 }
 
 export const NAV: NavItem[] = [
-  { id: 'index', index: '00', label: 'Index', path: '/', en: 'COMPOSITION', hint: 'Главная сцена' },
-  { id: 'projects', index: '01', label: 'Projects', path: '/projects', en: 'ARCHIVE', hint: 'Работы и разработки' },
-  { id: 'visual', index: '02', label: 'Visual', path: '/visual', en: 'AESTHETICS', hint: 'Графика и форма' },
-  { id: 'research', index: '03', label: 'Research', path: '/research', en: 'INQUIRY', hint: 'Исследования' },
-  { id: 'journal', index: '04', label: 'Journal', path: '/journal', en: 'NOTES', hint: 'Заметки и медиаплощадки' },
-  { id: 'about', index: '05', label: 'About', path: '/about', en: 'FIELD', hint: 'История и основатель' },
+  { id: 'index', index: '00', label: 'Главная', path: '/', en: 'COMPOSITION', hint: 'Главная сцена' },
+  { id: 'projects', index: '01', label: 'Проекты', path: '/projects', en: 'ARCHIVE', hint: 'Работы и разработки' },
+  { id: 'visual', index: '02', label: 'Графика', path: '/visual', en: 'AESTHETICS', hint: 'Графика и форма' },
+  { id: 'research', index: '03', label: 'Исследования', path: '/research', en: 'INQUIRY', hint: 'Исследования' },
+  { id: 'journal', index: '04', label: 'Журнал', path: '/journal', en: 'NOTES', hint: 'Заметки и публикации' },
+  { id: 'about', index: '05', label: 'О проекте', path: '/about', en: 'FIELD', hint: 'История и основатель' },
 ]
 
 export function matchRoute(pathname: string): NavItem {

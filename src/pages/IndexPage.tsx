@@ -12,7 +12,7 @@ import { PUBLIC_CHANNELS, practice, site } from '../data/site'
 import { JOURNAL } from '../data/journal'
 import { RESEARCH } from '../data/research'
 import { founder, TIMELINE } from '../data/about'
-import { isCoarsePointer } from '../lib/device'
+import { canUseWebGL, getEffectLevel, isCoarsePointer } from '../lib/device'
 import { formatDate } from '../lib/format'
 
 const GeometryScene = lazy(() => import('../components/three/GeometryScene'))
@@ -21,7 +21,13 @@ export default function IndexPage() {
   const space = useRef<HTMLDivElement>(null)
   const notes = [...JOURNAL, ...RESEARCH].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 3)
   const [coord, setCoord] = useState({ x: '00.00', y: '00.00' })
+  const [sceneOn, setSceneOn] = useState(false)
   useIndexScroll(space)
+
+  useEffect(() => {
+    if (getEffectLevel() !== 'full' || !canUseWebGL()) return
+    setSceneOn(true)
+  }, [])
 
   useEffect(() => {
     if (isCoarsePointer()) return
@@ -64,15 +70,21 @@ export default function IndexPage() {
         </div>
 
         <div className="hero-stage">
-          <Suspense
-            fallback={
-              <div className="hero-scene hero-fallback">
-                <Mark size="70%" tone="line" />
-              </div>
-            }
-          >
-            <GeometryScene />
-          </Suspense>
+          {sceneOn ? (
+            <Suspense
+              fallback={
+                <div className="hero-scene hero-fallback">
+                  <Mark size="70%" tone="line" />
+                </div>
+              }
+            >
+              <GeometryScene />
+            </Suspense>
+          ) : (
+            <div className="hero-scene hero-fallback">
+              <Mark size="70%" tone="line" />
+            </div>
+          )}
         </div>
 
         <div className="hero-meta">
@@ -124,7 +136,7 @@ export default function IndexPage() {
 
       <section className="field-list" data-chapter>
         <div className="section-index">
-          <span>02 / PRACTICE</span>
+          <span>02 / ПРАКТИКА</span>
           <span>FOUR AXES</span>
         </div>
         {practice.map((item) => (
@@ -139,7 +151,7 @@ export default function IndexPage() {
 
       <section className="section notes-strip" data-chapter>
         <div className="section-index">
-          <span>03 / PUBLICATIONS</span>
+          <span>03 / ПУБЛИКАЦИИ</span>
           <span>JOURNAL + RESEARCH</span>
         </div>
         <div className="notes-grid">
@@ -159,7 +171,7 @@ export default function IndexPage() {
           ))}
         </div>
         <Link className="mono section-more" to="/journal">
-          JOURNAL И АРХИВ МЕДИА →
+          ЖУРНАЛ И АРХИВ МЕДИА →
         </Link>
       </section>
 

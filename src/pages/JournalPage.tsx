@@ -13,8 +13,8 @@ export default function JournalPage() {
       <PageHeader
         index="04"
         kicker="NOTES + MEDIA"
-        title="Journal"
-        text="Заметки проекта и публикации на внешних площадках. Социальные сети здесь не свёрнуты в четыре кнопки: доступные материалы смотрятся через официальные встраивания и каталог ссылок."
+        title="Журнал"
+        text="Заметки проекта и публикации с подтверждёнными источниками. В каталоге — статьи VC.ru. Telegram, VK и YouTube указаны как официальные каналы, без фиктивных записей."
       />
 
       <section className="section">
@@ -49,13 +49,12 @@ export default function JournalPage() {
 
       <section className="section">
         <div className="section-index">
-          <span>MEDIA DESK</span>
-          <span>VK · VC · YT · TG</span>
+          <span>ПУБЛИКАЦИИ</span>
+          <span>VC.RU</span>
         </div>
         <p className="lede" style={{ marginBottom: 28, maxWidth: '62ch' }}>
-          Сайт статический: прямой сбор лент VK, YouTube и Telegram в браузере закрыт CORS. Поэтому
-          статьи и посты хранятся в локальном каталоге, а просмотр идёт через официальные embed.
-          Новые публикации добавляются в каталог данных, без смены интерфейса.
+          В каталог попадают только материалы с рабочим адресом. Telegram-посты — только с реальным
+          ID публикации. Пустые полки VK и YouTube убраны: каналы остаются в списке площадок ниже.
         </p>
         <MediaDesk />
       </section>

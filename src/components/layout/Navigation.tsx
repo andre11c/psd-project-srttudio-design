@@ -33,7 +33,7 @@ export default function Navigation({ open, current, onToggle, onClose }: Props) 
           aria-controls="site-index"
           aria-label={open ? 'Закрыть навигацию' : 'Открыть навигацию'}
         >
-          <span>{open ? 'CLOSE' : 'INDEX'}</span>
+          <span>{open ? 'ЗАКРЫТЬ' : 'МЕНЮ'}</span>
           <span className="menu-plus" aria-hidden="true">
             <span />
             <span />

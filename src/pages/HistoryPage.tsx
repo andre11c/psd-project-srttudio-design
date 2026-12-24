@@ -142,7 +142,7 @@ function StagePublish({ stage }: { stage: HistoryStage }) {
           <p>{block.text}</p>
         </div>
       ))}
-      <p className="mono history-pub-kicker">Journal / Research</p>
+      <p className="mono history-pub-kicker">Журнал / Исследования</p>
       <PubList items={HISTORY_NOTES} />
       <p className="mono history-pub-kicker">VC.ru · с 6 декабря 2026</p>
       <PubList items={HISTORY_VC} />
@@ -332,13 +332,13 @@ export default function HistoryPage() {
           </p>
           <div className="history-close-links">
             <Link className="mono" to="/about">
-              ← ABOUT
+              ← О проекте
             </Link>
             <Link className="mono" to="/projects">
-              PROJECTS →
+              Проекты →
             </Link>
             <Link className="mono" to="/journal">
-              JOURNAL →
+              Журнал →
             </Link>
           </div>
         </Reveal>

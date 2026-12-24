@@ -16,7 +16,7 @@ export const channels = {
     label: 'VK',
     url: 'https://vk.ru/stud1o_des1gn',
     handle: 'stud1o_des1gn',
-    note: 'Сообщество. Публикации открываются через официальный виджет VK.',
+    note: 'Официальное сообщество. В Журнале нет отдельной полки записей VK.',
   },
   vc: {
     id: 'vc',
@@ -31,14 +31,14 @@ export const channels = {
     label: 'YouTube',
     url: 'https://www.youtube.com/@stud1o_des1gn',
     handle: '@stud1o_des1gn',
-    note: 'Видео смотрятся через официальный YouTube Player.',
+    note: 'Официальный канал. В Журнале появятся ролики, когда будут известны идентификаторы видео.',
   },
   telegram: {
     id: 'telegram',
     label: 'Telegram',
     url: 'https://t.me/stud10_des1gn',
     handle: '@stud10_des1gn',
-    note: 'Канал. Посты с идентификатором встраиваются виджетом Telegram.',
+    note: 'Официальный канал. В каталог Журнала попадают только посты с реальным ID.',
     presence: 'Официальный канал. Заметки и материалы проекта.',
   },
 } as const
@@ -47,7 +47,7 @@ export type ChannelId = keyof typeof channels
 
 export const CHANNEL_LIST = [channels.vk, channels.vc, channels.youtube, channels.telegram]
 
-/** Публичный блок площадок на сайте. VK и YouTube остаются в каталоге медиа. */
+/** Публичный блок площадок на сайте. VK и YouTube остаются официальными каналами. */
 export const PUBLIC_CHANNELS = [channels.telegram, channels.vc]
 
 export const practice = [

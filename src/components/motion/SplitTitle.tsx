@@ -36,13 +36,15 @@ export default function SplitTitle({
     )
   }, [lines, split])
 
+  const spoken = lines.join(' ')
+
   return (
-    <Tag ref={ref} className={`split-title ${className ?? ''}`}>
+    <Tag ref={ref} className={`split-title ${className ?? ''}`} aria-label={split === 'chars' ? spoken : undefined}>
       {lines.map((line, index) => {
         const ghost = ghostLast && index === lines.length - 1
         if (split === 'chars') {
           return (
-            <span className="line" key={line}>
+            <span className="line" key={line} aria-hidden="true">
               {line.split('').map((char, charIndex) => (
                 <span className={`char-mask${ghost ? ' ghost' : ''}`} key={`${char}-${charIndex}`}>
                   <span className="char">{char}</span>

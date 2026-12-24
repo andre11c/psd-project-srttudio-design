@@ -230,6 +230,14 @@ export const PROJECT_CATEGORIES: Array<'All' | ProjectCategory> = [
   'Research',
 ]
 
+export const PROJECT_CATEGORY_LABEL: Record<'All' | ProjectCategory, string> = {
+  All: 'Все',
+  Design: 'Дизайн',
+  Technology: 'Технологии',
+  Visual: 'Графика',
+  Research: 'Исследования',
+}
+
 export function getProject(slug: string): Project | undefined {
   return PROJECTS.find((item) => item.slug === slug)
 }

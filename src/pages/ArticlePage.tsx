@@ -40,24 +40,24 @@ export default function ArticlePage({ kind }: { kind: 'research' | 'journal' }) 
           <span>{article.code}</span>
           <span>{article.tags.join(' / ')}</span>
           <span>{formatDate(article.date)}</span>
-          <Link to={base}>← {kind === 'research' ? 'Research' : 'Journal'}</Link>
+          <Link to={base}>← {kind === 'research' ? 'Исследования' : 'Журнал'}</Link>
         </aside>
       </div>
       <nav className="adjacent" aria-label="Соседние материалы">
         {adjacent.prev ? (
           <Link to={`${base}/${adjacent.prev.slug}`}>
-            <span className="dir">← PREV</span>
+            <span className="dir">← Назад</span>
             <strong>{adjacent.prev.title}</strong>
           </Link>
         ) : (
           <Link to={base}>
-            <span className="dir">← INDEX</span>
+            <span className="dir">← К списку</span>
             <strong>К списку</strong>
           </Link>
         )}
         {adjacent.next ? (
           <Link to={`${base}/${adjacent.next.slug}`}>
-            <span className="dir">NEXT →</span>
+            <span className="dir">Далее →</span>
             <strong>{adjacent.next.title}</strong>
           </Link>
         ) : (

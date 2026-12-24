@@ -69,24 +69,24 @@ export default function ProjectDetailPage() {
       <nav className="adjacent" aria-label="Соседние проекты">
         {prev ? (
           <Link to={`/projects/${prev.slug}`}>
-            <span className="dir">← PREV</span>
+            <span className="dir">← Назад</span>
             <strong>{prev.title}</strong>
           </Link>
         ) : (
           <Link to="/projects">
-            <span className="dir">← ARCHIVE</span>
+            <span className="dir">← Архив</span>
             <strong>Все проекты</strong>
           </Link>
         )}
         {next ? (
           <Link to={`/projects/${next.slug}`}>
-            <span className="dir">NEXT →</span>
+            <span className="dir">Далее →</span>
             <strong>{next.title}</strong>
           </Link>
         ) : (
           <Link to="/visual">
-            <span className="dir">NEXT →</span>
-            <strong>Visual</strong>
+            <span className="dir">Далее →</span>
+            <strong>Графика</strong>
           </Link>
         )}
       </nav>

@@ -1,50 +1,45 @@
-import { writeFileSync } from 'node:fs'
-import { resolve } from 'node:path'
-import { defineConfig } from 'vite'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
-import { JOURNAL } from './src/data/journal'
-import { PROJECTS } from './src/data/projects'
-import { RESEARCH } from './src/data/research'
+import {
+  crawlPaths,
+  injectHtmlHead,
+  PUBLIC_ORIGIN,
+  resolveMeta,
+  robotsTxt,
+  sitemapXml,
+} from './src/lib/seo'
 
-function spaFallback() {
+function siteDocuments() {
   return {
-    name: 'spa-fallback-404',
+    name: 'site-documents',
+    apply: 'build' as const,
     closeBundle() {
-      // A root 404.html makes Cloudflare Pages return HTTP 404 for unmatched
-      // paths and disables the SPA index.html fallback. Client routes use
-      // public/_redirects instead.
+      const env = loadEnv('production', process.cwd(), '')
+      const origin = (env.VITE_SITE_URL || PUBLIC_ORIGIN).replace(/\/$/, '')
+      const dist = resolve('dist')
+      const shell = readFileSync(resolve(dist, 'index.html'), 'utf8')
 
-      const origin = (process.env.VITE_SITE_URL || '').replace(/\/$/, '')
-      if (!origin) return
+      writeFileSync(resolve(dist, 'sitemap.xml'), sitemapXml(origin))
+      writeFileSync(resolve(dist, 'robots.txt'), robotsTxt(origin))
 
-      const paths = [
-        '/',
-        '/projects',
-        ...PROJECTS.map((project) => `/projects/${project.slug}`),
-        '/visual',
-        '/research',
-        ...RESEARCH.map((article) => `/research/${article.slug}`),
-        '/journal',
-        ...JOURNAL.map((article) => `/journal/${article.slug}`),
-        '/about',
-        '/history',
-      ]
-      const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map((path) => `  <url><loc>${origin}${path}</loc></url>`).join('\n')}
-</urlset>
-`
-      writeFileSync(resolve('dist', 'sitemap.xml'), xml)
-      writeFileSync(
-        resolve('dist', 'robots.txt'),
-        `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`,
-      )
+      for (const path of crawlPaths()) {
+        const html = injectHtmlHead(shell, resolveMeta(path), origin)
+        if (path === '/') {
+          writeFileSync(resolve(dist, 'index.html'), html)
+          continue
+        }
+        const file = resolve(dist, path.slice(1), 'index.html')
+        mkdirSync(dirname(file), { recursive: true })
+        writeFileSync(file, html)
+      }
     },
   }
 }
 
 export default defineConfig({
-  plugins: [react(), spaFallback()],
+  plugins: [react(), siteDocuments()],
   base: process.env.VITE_BASE || '/',
   build: {
     sourcemap: false,

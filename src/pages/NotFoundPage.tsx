@@ -16,10 +16,10 @@ export default function NotFoundPage() {
       </p>
       <div style={{ display: 'flex', gap: 24, alignItems: 'center' }}>
         <Link className="mono" to="/">
-          INDEX →
+          ГЛАВНАЯ →
         </Link>
         <Link className="mono" to="/projects">
-          PROJECTS →
+          ПРОЕКТЫ →
         </Link>
         <Mark size={36} />
       </div>

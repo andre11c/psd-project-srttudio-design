@@ -6,6 +6,7 @@ import {
   NATURE_LABEL,
   PROJECTS,
   PROJECT_CATEGORIES,
+  PROJECT_CATEGORY_LABEL,
   STATUS_LABEL,
   type ProjectCategory,
 } from '../data/projects'
@@ -26,7 +27,7 @@ export default function ProjectsPage() {
       <PageHeader
         index="01"
         kicker="ARCHIVE"
-        title="Projects"
+        title="Проекты"
         text="Модули этого сайта, визуальные исследования и собственные инструменты. Это не клиентское портфолио: у каждой работы указан статус и характер материала."
       />
       <section className="section">
@@ -39,7 +40,7 @@ export default function ProjectsPage() {
               className={filter === category ? 'is-on' : ''}
               onClick={() => setFilter(category)}
             >
-              {category}
+              {PROJECT_CATEGORY_LABEL[category]}
             </button>
           ))}
         </div>

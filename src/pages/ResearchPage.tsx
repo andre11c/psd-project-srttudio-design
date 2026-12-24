@@ -14,7 +14,7 @@ export default function ResearchPage() {
       <PageHeader
         index="03"
         kicker="INQUIRY"
-        title="Research"
+        title="Исследования"
         text="Исследования технологий, искусственного интеллекта, цифровых инструментов и методов сборки пространства. У каждой публикации — своя страница."
       />
       <section className="section">

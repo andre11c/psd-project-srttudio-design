@@ -63,8 +63,8 @@ export default function PresenceField() {
         Площадки проекта.
       </h2>
       <p className="lede presence-dek" data-item>
-        Две точки присутствия. VK и YouTube остаются в архиве Journal, здесь — открытые каналы
-        публикации.
+        Две точки присутствия. VK и YouTube остаются официальными каналами и указаны в журнале
+        как площадки, без пустого каталога записей.
       </p>
       <div className="presence-field">
         {PUBLIC_CHANNELS.map((channel, index) => (

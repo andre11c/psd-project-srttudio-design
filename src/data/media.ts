@@ -4,8 +4,8 @@ import type { ChannelId } from './site'
  * Каталог внешних публикаций.
  * Новые материалы добавляются сюда — интерфейс MediaDesk менять не нужно.
  *
- * GitHub Pages не имеет backend, CORS закрывает прямую ленту VK / YouTube / Telegram / VC.ru.
- * Поэтому источник — этот файл + официальные embed (VK community widget, YouTube Player, Telegram Post Widget).
+ * Источник — этот файл + официальные embed.
+ * Telegram попадает в каталог только с telegramPost и рабочим URL.
  * Не добавляйте вымышленные посты, просмотры и подписчиков.
  */
 export interface MediaItem {
@@ -80,41 +80,14 @@ export const MEDIA: MediaItem[] = [
     url: 'https://vc.ru/design/3327723-sozdanie-interera-s-pomoshchyu-ii',
     dek: 'Почему красивый рендер ещё не является полноценным проектом.',
   },
-  {
-    id: 'tg-mito',
-    source: 'telegram',
-    title: 'MITO — Logo Concept & Identity Exploration | Sketch 001',
-    date: '2026-12-22',
-    url: 'https://t.me/stud10_des1gn',
-    dek: 'Первое исследование знака: ручные эскизы, геометрия, монограмма. Начальный этап, не готовый брендбук.',
-  },
-  {
-    id: 'tg-studio-color',
-    source: 'telegram',
-    title: 'Studio Color 10.0 — инструмент для работы с цветом',
-    date: '2026-12-09',
-    url: 'https://t.me/stud10_des1gn',
-    dek: 'Палитры, цветовые пространства, контраст WCAG 2.2, design tokens. Живой инструмент: andre11c.github.io/studio-color',
-  },
-  {
-    id: 'tg-structure',
-    source: 'telegram',
-    title: 'Почему хороший дизайн начинается не с красоты, а со структуры',
-    date: '2026-12-08',
-    url: 'https://t.me/stud10_des1gn',
-    dek: 'Иерархия, модульная сетка, типографика, композиция, воздух и цветовая система.',
-  },
-  {
-    id: 'tg-mining-kit',
-    source: 'telegram',
-    title: 'Mining-to-AI-Station-Kit',
-    date: '2026-12-07',
-    url: 'https://t.me/stud10_des1gn',
-    dek: 'Экспериментальный набор скриптов для проверки оборудования. Не готовое профессиональное решение.',
-  },
 ]
 
-export const MEDIA_FILTERS: Array<'all' | ChannelId> = ['all', 'vk', 'vc', 'youtube', 'telegram']
+const FILTER_ORDER: ChannelId[] = ['vc', 'telegram', 'youtube', 'vk']
+
+export const MEDIA_FILTERS: Array<'all' | ChannelId> = [
+  'all',
+  ...FILTER_ORDER.filter((id) => MEDIA.some((item) => item.source === id)),
+]
 
 export function getMedia(filter: 'all' | ChannelId = 'all') {
   const items = [...MEDIA].sort((a, b) => (a.date < b.date ? 1 : -1))

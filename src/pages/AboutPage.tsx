@@ -14,7 +14,7 @@ export default function AboutPage() {
       <PageHeader
         index="05"
         kicker="FIELD"
-        title="About"
+        title="О проекте"
         text="История, основатель и метод Project Studio Design. Коротко: пространство дизайна, технологий и идей."
       />
 
@@ -103,7 +103,7 @@ export default function AboutPage() {
               <p>
                 Нет выдуманной команды, клиентских логотипов, наград, отзывов и искусственных
                 показателей аудитории. Если работа выходит за пределы этой площадки, она появляется в
-                Projects или Journal как конкретный объект.
+                Проекты или Журнал как конкретный объект.
               </p>
             </article>
           </Reveal>
@@ -157,7 +157,7 @@ export default function AboutPage() {
                 ИСТОРИЯ ПРОЕКТА →
               </Link>
               <Link className="mono" to="/">
-                ← BACK TO INDEX
+                ← На главную
               </Link>
             </div>
           </div>

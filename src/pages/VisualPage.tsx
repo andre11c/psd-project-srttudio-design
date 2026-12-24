@@ -20,7 +20,7 @@ export default function VisualPage() {
       <PageHeader
         index="02"
         kicker="AESTHETICS"
-        title="Visual"
+        title="Графика"
         text="Пластины фирменной геометрии: айдентика, композиция, типографика. Это исследования модуля знака, а не клиентские макеты. Откройте работу для увеличения и полноэкранного просмотра."
       />
       <div className="visual-lattice">

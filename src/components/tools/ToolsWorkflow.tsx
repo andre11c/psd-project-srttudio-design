@@ -21,13 +21,13 @@ export default function ToolsWorkflow() {
   return (
     <section className="section tools-section" data-chapter>
       <div className="section-index">
-        <span>04 / TOOLS</span>
-        <span>WORKFLOW</span>
+          <span>04 / ИНСТРУМЕНТЫ</span>
+          <span>WORKFLOW</span>
       </div>
       <h2 className="display tools-title" data-title>
-        Tools
+        Инструменты
         <br />
-        <em>&amp; workflow.</em>
+        <em>и рабочий процесс.</em>
       </h2>
       <p className="lede tools-dek" data-item>
         Программы, с которыми ведётся работа над проектом. Набор не универсален: каждый инструмент
