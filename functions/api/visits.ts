@@ -1,8 +1,8 @@
 /**
  * Public visit counter.
  * Binding: existing D1 `DB` (project-studio-design).
- * Tables: site_visits, site_visits_throttle only.
- * Never DROP/ALTER other objects. Never persist raw IP.
+ * Tables: site_visits, site_visits_throttle — created only by SQL migration.
+ * Never CREATE/DROP/ALTER. Never persist raw IP.
  */
 
 type VisitRow = { count: number; updated_at: string }
@@ -41,17 +41,6 @@ const STATIC_PATHS = new Set([
 const DYNAMIC_PATH = /^\/(projects|research|journal)\/[a-z0-9-]+$/
 
 const SQL = {
-  createVisits: `CREATE TABLE IF NOT EXISTS site_visits (
-    key TEXT PRIMARY KEY,
-    count INTEGER NOT NULL DEFAULT 0,
-    updated_at TEXT NOT NULL
-  ) STRICT`,
-  createThrottle: `CREATE TABLE IF NOT EXISTS site_visits_throttle (
-    token TEXT PRIMARY KEY,
-    hits INTEGER NOT NULL,
-    window_start INTEGER NOT NULL
-  ) STRICT`,
-  createThrottleIndex: `CREATE INDEX IF NOT EXISTS site_visits_throttle_window ON site_visits_throttle (window_start)`,
   read: 'SELECT count, updated_at FROM site_visits WHERE key = ?',
   bump: `INSERT INTO site_visits (key, count, updated_at) VALUES (?, 1, ?)
     ON CONFLICT(key) DO UPDATE SET count = count + 1, updated_at = excluded.updated_at`,
@@ -63,7 +52,7 @@ const SQL = {
   throttleCleanup: 'DELETE FROM site_visits_throttle WHERE window_start < ?',
 }
 
-function json(body: { ok: false } | Record<string, unknown>, status = 200) {
+function json(body: { ok: false; error: string } | Record<string, unknown>, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
@@ -73,8 +62,13 @@ function json(body: { ok: false } | Record<string, unknown>, status = 200) {
   })
 }
 
-function fail(status = 503) {
-  return json({ ok: false }, status)
+function fail(error: string, status = 503) {
+  return json({ ok: false, error }, status)
+}
+
+function missingSchema(error: unknown) {
+  const text = error instanceof Error ? error.message : String(error)
+  return /no such table/i.test(text)
 }
 
 function allowedPath(path: string) {
@@ -105,12 +99,6 @@ async function hashToken(value: string) {
   return [...new Uint8Array(digest)].map((n) => n.toString(16).padStart(2, '0')).join('')
 }
 
-async function ensureSchema(db: D1Database) {
-  await db.prepare(SQL.createVisits).run()
-  await db.prepare(SQL.createThrottle).run()
-  await db.prepare(SQL.createThrottleIndex).run()
-}
-
 async function readKey(db: D1Database, key: string) {
   return db.prepare(SQL.read).bind(key).first<VisitRow>()
 }
@@ -129,6 +117,7 @@ async function snapshot(db: D1Database, path: string) {
 
 async function increment(db: D1Database, path: string) {
   const now = new Date().toISOString()
+  // D1 batch is one transaction. count = count + 1 avoids lost updates.
   await db.batch([
     db.prepare(SQL.bump).bind('total', now),
     db.prepare(SQL.bump).bind(`path:${path}`, now),
@@ -162,40 +151,46 @@ async function dayLimited(db: D1Database, request: Request) {
   return false
 }
 
+function handleDbError(error: unknown) {
+  if (missingSchema(error)) return fail('not_ready')
+  return fail('unavailable')
+}
+
 export async function onRequestGet(context: PagesContext) {
   const db = context.env.DB
-  if (!db) return fail(503)
+  if (!db) return fail('unavailable')
   const path = normalizePath(new URL(context.request.url).searchParams.get('path') || '/')
-  if (!path) return fail(400)
+  if (!path) return fail('invalid_path', 400)
   try {
-    await ensureSchema(db)
     return json(await snapshot(db, path))
-  } catch {
-    return fail(503)
+  } catch (error) {
+    return handleDbError(error)
   }
 }
 
 export async function onRequestPost(context: PagesContext) {
   const db = context.env.DB
-  if (!db) return fail(503)
+  if (!db) return fail('unavailable')
   const type = context.request.headers.get('content-type') || ''
-  if (!type.includes('application/json')) return fail(400)
+  if (!type.includes('application/json')) return fail('invalid_body', 400)
 
   let path: string | null = null
   try {
     const body = (await context.request.json()) as { path?: unknown }
     path = normalizePath(body.path)
   } catch {
-    return fail(400)
+    return fail('invalid_body', 400)
   }
-  if (!path) return fail(400)
+  if (!path) return fail('invalid_path', 400)
 
   try {
-    await ensureSchema(db)
-    const skip = isBot(context.request) || (await burstLimited(context.request, path)) || (await dayLimited(db, context.request))
+    const skip =
+      isBot(context.request) ||
+      (await burstLimited(context.request, path)) ||
+      (await dayLimited(db, context.request))
     if (!skip) await increment(db, path)
     return json(await snapshot(db, path))
-  } catch {
-    return fail(503)
+  } catch (error) {
+    return handleDbError(error)
   }
 }
