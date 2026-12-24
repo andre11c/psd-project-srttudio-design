@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, writeFileSync } from 'node:fs'
+import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -10,9 +10,9 @@ function spaFallback() {
   return {
     name: 'spa-fallback-404',
     closeBundle() {
-      const index = resolve('dist', 'index.html')
-      const fallback = resolve('dist', '404.html')
-      if (existsSync(index)) copyFileSync(index, fallback)
+      // A root 404.html makes Cloudflare Pages return HTTP 404 for unmatched
+      // paths and disables the SPA index.html fallback. Client routes use
+      // public/_redirects instead.
 
       const origin = (process.env.VITE_SITE_URL || '').replace(/\/$/, '')
       if (!origin) return
